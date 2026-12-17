@@ -3,24 +3,64 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#111311" />
-    <meta name="description" content="Portfólio de Gabriel Arnon, desenvolvedor full stack em formação." />
+    <meta name="theme-color" content="#f1eee7" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem('portfolio-theme')
+          const theme = savedTheme === 'dark' || savedTheme === 'light'
+            ? savedTheme
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+        } catch {
+          // Use the default light theme when storage or media queries are unavailable.
+        }
+      })()
+    </script>
+    <meta name="description" content="Portfólio de Gabriel Arnon: produtos digitais, automação e IA aplicada a problemas reais." />
+    <meta name="author" content="Gabriel Arnon" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Gabriel Arnon Portfolio" />
     <meta property="og:title" content="Gabriel Arnon — Desenvolvedor Full Stack" />
-    <meta property="og:description" content="Portfólio de Gabriel Arnon, desenvolvedor full stack em formação." />
+    <meta property="og:description" content="Portfólio de Gabriel Arnon: produtos digitais, automação e IA aplicada a problemas reais." />
     <meta property="og:url" content="https://gabriel-arnon.github.io/portfolio/" />
-    <meta property="og:image" content="https://gabriel-arnon.github.io/portfolio/profile.jpeg" />
-    <meta property="og:image:alt" content="Gabriel Arnon" />
+    <meta property="og:image" content="https://gabriel-arnon.github.io/portfolio/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Gabriel Arnon — desenvolvimento full stack, automação e IA aplicada" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Gabriel Arnon — Desenvolvedor Full Stack" />
-    <meta name="twitter:description" content="Portfólio de Gabriel Arnon, desenvolvedor full stack em formação." />
-    <meta name="twitter:image" content="https://gabriel-arnon.github.io/portfolio/profile.jpeg" />
+    <meta name="twitter:description" content="Portfólio de Gabriel Arnon: produtos digitais, automação e IA aplicada a problemas reais." />
+    <meta name="twitter:image" content="https://gabriel-arnon.github.io/portfolio/og-image.png" />
     <link rel="canonical" href="https://gabriel-arnon.github.io/portfolio/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://gabriel-arnon.github.io/portfolio/" />
+    <link rel="alternate" hreflang="en" href="https://gabriel-arnon.github.io/portfolio/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://gabriel-arnon.github.io/portfolio/" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Gabriel Arnon",
+        "jobTitle": "Full Stack Developer",
+        "url": "https://gabriel-arnon.github.io/portfolio/",
+        "sameAs": [
+          "https://github.com/gabriel-arnon",
+          "https://www.linkedin.com/in/gabriel-arnon"
+        ],
+        "knowsAbout": [
+          "Full stack development",
+          "Automation",
+          "Applied artificial intelligence"
+        ]
+      }
+    </script>
     <title>Gabriel Arnon — Desenvolvedor Full Stack</title>
   </head>
   <body>

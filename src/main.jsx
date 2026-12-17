@@ -1,18 +1,27 @@
-import { StrictMode, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { AnimatePresence, motion } from 'motion/react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { siDocker, siFastapi, siGit, siMongodb, siN8n, siNodedotjs, siNextdotjs, siOpencode, siPostgresql, siPython, siReact, siSupabase, siTypescript } from 'simple-icons'
+import {
+  siDocker,
+  siFastapi,
+  siGit,
+  siMongodb,
+  siN8n,
+  siNodedotjs,
+  siNextdotjs,
+  siPostgresql,
+  siPython,
+  siReact,
+  siSupabase,
+  siTypescript,
+  siWhatsapp
+} from 'simple-icons'
 import './styles.css'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const content = {
   pt: {
     pageTitle: 'Gabriel Arnon — Desenvolvedor Full Stack',
-    pageDescription: 'Portfólio de Gabriel Arnon, desenvolvedor full stack em formação.',
-    nav: ['Início', 'Sobre', 'Projetos', 'Experiência', 'Contato'],
+    pageDescription: 'Portfólio de Gabriel Arnon: produtos digitais, automação e IA aplicada a problemas reais.',
+    nav: ['Início', 'Cases', 'Sobre', 'Experiência', 'Contato'],
     brandLabel: 'Gabriel Arnon, início',
     mainNavigation: 'Navegação principal',
     languageSelector: 'Escolher idioma',
@@ -23,62 +32,99 @@ const content = {
     linkedinLabel: 'LinkedIn de Gabriel Arnon',
     sendEmail: 'Enviar email para Gabriel Arnon',
     openResume: 'Abrir currículo de Gabriel Arnon',
+    switchToLight: 'Mudar para claro',
+    switchToDark: 'Mudar para escuro',
+    lightTheme: 'Claro',
+    darkTheme: 'Escuro',
+    whatsappLabel: 'Falar com Gabriel pelo WhatsApp',
     photoFallback: <>adicione<br />profile.jpeg</>,
-    previousImage: 'Imagem anterior',
-    nextImage: 'Próxima imagem',
-    eyebrow: 'Técnico de TI · Desenvolvedor em formação',
-    titleLineOne: 'Transformo problemas reais',
-    titleLineTwoOptions: [
-      'em soluções digitais.',
-      'em sistemas eficientes.',
-      'em experiências inteligentes.',
-      'em tecnologia que funciona.',
-      'em ferramentas que conectam.',
-      'em resultados concretos.',
-      'em ideias aplicáveis.',
-      'em soluções com impacto.'
-    ],
+    heroEyebrow: 'Desenvolvimento full stack · Automação · IA aplicada',
+    heroTitleLine: 'Construo produtos que',
+    heroTitleAccent: 'resolvem problemas reais.',
+    heroDescription: 'Desenvolvedor full stack com experiência em TI hospitalar e em produtos de seleção, monitoramento, automação e IA aplicada.',
+    heroPrimaryCta: 'Falar no WhatsApp',
+    heroSecondaryCta: 'Ver cases',
+    heroTrigger: 'Oportunidades e projetos · conversa direta',
     availability: 'Disponível para oportunidades',
     scroll: 'Role para explorar',
-    aboutLabel: '01 — Sobre mim',
+    proofLabel: 'Um recorte do trabalho',
+    factProjects: 'projetos autorais',
+    factYears: 'anos em tecnologia',
+    factStack: 'idiomas do portfólio',
+    factCuriosity: 'curiosidade contínua',
+    aboutLabel: '03 — Sobre mim',
     aboutTitle: 'Tecnologia com propósito, do suporte ao produto.',
-    aboutText: 'Atuo como Técnico de TI no INTS, dentro do Hospital Municipal de Bertioga. É nesse ambiente que aprendi a investigar problemas com calma, entender necessidades reais e transformar uma demanda em uma solução que funciona.',
+    aboutText: 'Atuo como Técnico de TI no INTS, dentro do Hospital Municipal de Bertioga. Foi nesse ambiente que aprendi a investigar problemas com calma, entender necessidades reais e transformar uma demanda em uma solução que funciona.',
     aboutTextTwo: 'Hoje direciono essa experiência para o desenvolvimento de software, automação e inteligência artificial. Gosto de conectar backend, frontend e infraestrutura para criar experiências eficientes, seguras e bem estruturadas.',
-    projectsLabel: '02 — Projetos em destaque',
-    projectsTitle: 'Construindo enquanto aprendo.',
-    projectsText: 'Projetos autorais nascidos de problemas concretos e da vontade de entender cada camada de um produto digital.',
-    dragProjects: 'Arraste ou use as setas para explorar',
-    inProgress: 'Em desenvolvimento',
+    aboutCta: 'Conheça minha trajetória',
+    projectsLabel: '02 — Cases selecionados',
+    projectsTitle: 'Problemas concretos, produtos em construção.',
+    projectsText: 'Os dois projetos abaixo mostram melhor como penso: parto de uma necessidade, desenho o fluxo e construo as camadas necessárias para entregar uma experiência útil.',
+    featuredLabel: 'Cases principais',
+    featuredNote: 'LookMatch + PrintOps',
+    otherProjectsLabel: 'Outros projetos',
+    otherProjectsTitle: 'Mais experimentos e entregas.',
+    otherProjectsText: 'Uma seleção complementar de aplicações, interfaces e estudos que ampliam o contexto.',
+    caseProblemTitle: 'O problema',
+    caseBuildTitle: 'O que construí',
+    caseEvidenceTitle: 'Evidência',
+    caseLinksTitle: 'Abrir projeto',
+    privateRepository: 'Repositório privado',
+    visitProduct: 'Visitar produto',
+    visitSite: 'Visitar site',
+    repository: 'Ver repositório',
+    lookmatchTag: 'Produto publicado · Beta privado',
+    lookmatch: 'Produto para descobrir vestidos formais de compra ou aluguel a partir da ocasião, orçamento e preferências, organizando escolhas e favoritos em uma seleção pessoal.',
+    lookmatchProblem: 'Encontrar um vestido exigia comparar lojas, filtros, preços e links espalhados.',
+    lookmatchBuild: 'Uma seleção que começa por ocasião, orçamento, compra ou aluguel e aprende com as escolhas para manter as finalistas por perto.',
+    lookmatchEvidence: 'Produto publicado em lookmatch.com.br; código mantido em repositório privado.',
+    lookmatchImages: 'Navegar pelas telas do LookMatch',
+    lookmatchDiscoveryAlt: 'Tela de descoberta do LookMatch com um vestido recomendado',
+    lookmatchSelectionAlt: 'Tela de seleção do LookMatch para escolher ocasião e modalidade',
+    lookmatchFavoritesAlt: 'Tela de favoritos do LookMatch com vestidos salvos',
+    printopsTag: 'Plataforma de monitoramento',
+    printops: 'Plataforma de monitoramento para ambientes hospitalares: coleta via SNMP, descoberta automática, dashboard em tempo real, métricas históricas, toner, unidade de imagem e autenticação JWT.',
+    printopsProblem: 'Acompanhar uma frota hospitalar exige visibilidade de disponibilidade e consumíveis em um só lugar.',
+    printopsBuild: 'Coleta SNMP, descoberta automática, dashboard em tempo real, histórico de métricas e autenticação JWT em uma única plataforma.',
+    printopsEvidence: 'Repositório público com telas do dashboard e do fluxo de descoberta.',
+    printopsImages: 'Navegar pelas imagens do PrintOps',
+    printopsDashboardAlt: 'Dashboard do PrintOps com métricas da frota de impressoras',
+    printopsTableAlt: 'Tabela de impressoras monitoradas no PrintOps',
+    printopsDiscoveryAlt: 'Tela de descoberta de impressoras com varredura SNMP em andamento',
+    printopsAddPrinterAlt: 'Formulário de cadastro de uma nova impressora no PrintOps',
+    nexocrm: 'CRM próprio para gestão de clientes, estabelecimentos e placas NFC, com cadastro por QR Code, funil comercial, monitoramento de avaliações Google, vendas e auditoria.',
+    nexocrmTag: 'CRM full stack',
+    nexocrmAlt: 'Painel principal do NexoCRM com métricas de vendas, gráfico mensal e placas NFC',
     meucv: 'Aplicação que adapta currículos em PDF ou DOCX à descrição de uma vaga com reescrita por IA focada em ATS, preservando os fatos e permitindo revisar cada resultado.',
     meucvTag: 'Aplicação web',
     meucvDemo: 'Visitar aplicação',
     meucvAlt: 'Página inicial do meuCV com destaque para a adaptação de currículos para ATS',
     orbe: 'Central inteligente de monitoramento climático e operacional: consulta um CEP, cruza endereço, geolocalização e previsão meteorológica e classifica níveis de atenção.',
     orbeTag: 'Projeto acadêmico',
-    orbeRepo: 'Ver repositório',
     orbeAlt: 'Painel do ORBE com leitura meteorológica e classificação de alerta',
-    printops: 'Plataforma de monitoramento para ambientes hospitalares: coleta via SNMP, descoberta automática, dashboard em tempo real, métricas históricas, toner, unidade de imagem e autenticação JWT.',
-    printopsRepo: 'Ver repositório',
-    printopsImages: 'Navegar pelas imagens do PrintOps',
-    printopsDashboardAlt: 'Dashboard do PrintOps com métricas da frota de impressoras',
-    printopsTableAlt: 'Tabela de impressoras monitoradas no PrintOps',
-    printopsDiscoveryAlt: 'Tela de descoberta de impressoras com varredura SNMP em andamento',
-    printopsAddPrinterAlt: 'Formulário de cadastro de uma nova impressora no PrintOps',
     financy: 'Plataforma SaaS para organização financeira pessoal, com transações, contas, cartões, categorias, importações e automações.',
+    financyTag: 'Produto em construção',
     financyDashboardAlt: 'Dashboard do Financy com visão geral das finanças',
     nexahelp: 'Copiloto corporativo com IA generativa para consultar procedimentos e políticas internas com fontes verificáveis.',
     nexahelpTag: 'Projeto acadêmico',
     nexahelpImages: 'Navegar pelas imagens do NexaHelp',
     nexahelpLandingAlt: 'Landing page do NexaHelp AI',
     nexahelpAssistantAlt: 'Assistente corporativo do NexaHelp AI',
+    gama: 'Landing page e catálogo interativo para uma marca de velas aromáticas artesanais, com escolha de aromas, acabamentos, sacola de pedido e animações suaves.',
+    gamaTag: 'Landing page · Catálogo',
+    gamaAlt: 'Landing page da GAMA Velas Aromáticas com destaque para a vela Sakura',
+    amanda: 'Landing page institucional para atendimento veterinário a domicílio em São Paulo, apresentando serviços, trajetória da profissional e agendamento direto pelo WhatsApp.',
+    amandaAlt: 'Landing page da veterinária a domicílio Dra. Amanda Molter',
     landingPage: 'Landing page institucional para um escritório de advocacia, com foco em clareza, confiança e conversão de contatos.',
     landingPageTag: 'Landing page',
     almeidaAlt: 'Landing page Almeida Junior Advogado',
-    visitSite: 'Visitar site',
-    stackLabel: '03 — Stack',
+    stackLabel: '04 — Stack',
     stackTitle: 'Ferramentas que fazem parte do meu dia a dia.',
-    stackText: 'Uma base em evolução contínua, escolhida para resolver problemas com clareza e consistência.',
-    experienceLabel: '04 — Trajetória',
+    stackText: 'Uma base em evolução contínua, escolhida para resolver problemas com clareza, consistência e espaço para aprender.',
+    stackBuild: 'Construir',
+    stackData: 'Conectar dados',
+    stackShip: 'Operar e entregar',
+    experienceLabel: '05 — Trajetória',
     experienceTitle: 'Experiência que conecta pessoas, sistemas e soluções.',
     current: 'Atual',
     itRole: 'Técnico de TI',
@@ -89,12 +135,9 @@ const content = {
     location: 'Bertioga, São Paulo',
     degree: 'Ensino Superior · Inteligência Artificial e Automação Digital',
     degreeStatus: 'Em andamento',
-    factProjects: 'projetos autorais',
-    factYears: 'anos em tecnologia',
-    factLearning: 'vontade de aprender',
-    contactLabel: '05 — Vamos conversar?',
+    contactLabel: '06 — Vamos conversar?',
     contactTitle: <>Tem um problema interessante?<br /><em>Vamos construir algo.</em></>,
-    contactText: 'Estou aberto a oportunidades, projetos e conversas sobre tecnologia.',
+    contactText: 'Estou aberto a oportunidades, projetos e conversas sobre tecnologia. O primeiro passo é simples: me chame no WhatsApp.',
     email: 'Enviar um email',
     resume: 'Baixar currículo',
     resumeLink: 'Currículo',
@@ -103,8 +146,8 @@ const content = {
   },
   en: {
     pageTitle: 'Gabriel Arnon — Full Stack Developer',
-    pageDescription: 'Portfolio of Gabriel Arnon, full stack developer in progress.',
-    nav: ['Home', 'About', 'Projects', 'Experience', 'Contact'],
+    pageDescription: 'Portfolio of Gabriel Arnon: digital products, automation and AI applied to real problems.',
+    nav: ['Home', 'Cases', 'About', 'Experience', 'Contact'],
     brandLabel: 'Gabriel Arnon, home',
     mainNavigation: 'Main navigation',
     languageSelector: 'Choose language',
@@ -115,62 +158,99 @@ const content = {
     linkedinLabel: 'Gabriel Arnon on LinkedIn',
     sendEmail: 'Send an email to Gabriel Arnon',
     openResume: 'Open Gabriel Arnon’s resume',
+    switchToLight: 'Switch to light',
+    switchToDark: 'Switch to dark',
+    lightTheme: 'Light',
+    darkTheme: 'Dark',
+    whatsappLabel: 'Talk to Gabriel on WhatsApp',
     photoFallback: <>add<br />profile.jpeg</>,
-    previousImage: 'Previous image',
-    nextImage: 'Next image',
-    eyebrow: 'IT Technician · Developer in progress',
-    titleLineOne: 'I turn real problems',
-    titleLineTwoOptions: [
-      'into digital solutions.',
-      'into efficient systems.',
-      'into intelligent experiences.',
-      'into technology that works.',
-      'into tools that connect.',
-      'into concrete results.',
-      'into ideas you can use.',
-      'into impactful solutions.'
-    ],
+    heroEyebrow: 'Full stack development · Automation · Applied AI',
+    heroTitleLine: 'I build products that',
+    heroTitleAccent: 'solve real problems.',
+    heroDescription: 'Full stack developer with experience in hospital IT and in products for selection, monitoring, automation and applied AI.',
+    heroPrimaryCta: 'Talk on WhatsApp',
+    heroSecondaryCta: 'See cases',
+    heroTrigger: 'Opportunities and projects · direct conversation',
     availability: 'Open to opportunities',
     scroll: 'Scroll to explore',
-    aboutLabel: '01 — About me',
+    proofLabel: 'A snapshot of the work',
+    factProjects: 'independent projects',
+    factYears: 'years in technology',
+    factStack: 'portfolio languages',
+    factCuriosity: 'continuous curiosity',
+    aboutLabel: '03 — About me',
     aboutTitle: 'Technology with purpose, from support to product.',
-    aboutText: 'I work as an IT Technician at INTS, inside the Municipal Hospital of Bertioga. This is where I learned to investigate problems calmly, understand real needs and turn a request into a solution that works.',
+    aboutText: 'I work as an IT Technician at INTS, inside the Municipal Hospital of Bertioga. That environment taught me to investigate problems calmly, understand real needs and turn a request into a solution that works.',
     aboutTextTwo: 'I am now taking this experience into software development, automation and artificial intelligence. I like connecting backend, frontend and infrastructure to create efficient, secure and well-structured experiences.',
-    projectsLabel: '02 — Featured projects',
-    projectsTitle: 'Building while learning.',
-    projectsText: 'Independent projects born from concrete problems and the desire to understand every layer of a digital product.',
-    dragProjects: 'Drag or use arrow keys to explore',
-    inProgress: 'In progress',
+    aboutCta: 'Explore my journey',
+    projectsLabel: '02 — Selected cases',
+    projectsTitle: 'Concrete problems, products in progress.',
+    projectsText: 'The two projects below show how I think best: I start from a need, shape the flow and build the layers required to deliver a useful experience.',
+    featuredLabel: 'Main cases',
+    featuredNote: 'LookMatch + PrintOps',
+    otherProjectsLabel: 'Other projects',
+    otherProjectsTitle: 'More experiments and deliveries.',
+    otherProjectsText: 'A complementary selection of applications, interfaces and studies that add context.',
+    caseProblemTitle: 'The problem',
+    caseBuildTitle: 'What I built',
+    caseEvidenceTitle: 'Evidence',
+    caseLinksTitle: 'Open project',
+    privateRepository: 'Private repository',
+    visitProduct: 'Visit product',
+    visitSite: 'Visit site',
+    repository: 'View repository',
+    lookmatchTag: 'Published product · Private beta',
+    lookmatch: 'A product for discovering formal dresses to buy or rent based on occasion, budget and preferences, organizing choices and favorites into a personal selection.',
+    lookmatchProblem: 'Finding a dress meant comparing stores, filters, prices and scattered links.',
+    lookmatchBuild: 'A selection that starts with occasion, budget, buying or renting and learns from choices to keep finalists close at hand.',
+    lookmatchEvidence: 'Product published at lookmatch.com.br; source code kept in a private repository.',
+    lookmatchImages: 'Navigate through the LookMatch screens',
+    lookmatchDiscoveryAlt: 'LookMatch discovery screen with a recommended dress',
+    lookmatchSelectionAlt: 'LookMatch selection screen for choosing occasion and modality',
+    lookmatchFavoritesAlt: 'LookMatch favorites screen with saved dresses',
+    printopsTag: 'Monitoring platform',
+    printops: 'A monitoring platform for hospital environments: SNMP collection, automatic discovery, real-time dashboard, historical metrics, toner, image unit and JWT authentication.',
+    printopsProblem: 'Tracking a hospital fleet requires availability and consumables to be visible in one place.',
+    printopsBuild: 'SNMP collection, automatic discovery, a real-time dashboard, metric history and JWT authentication in one platform.',
+    printopsEvidence: 'Public repository with dashboard screens and the discovery flow.',
+    printopsImages: 'Navigate PrintOps images',
+    printopsDashboardAlt: 'PrintOps dashboard with printer fleet metrics',
+    printopsTableAlt: 'Table of printers monitored by PrintOps',
+    printopsDiscoveryAlt: 'PrintOps printer discovery screen with an SNMP scan in progress',
+    printopsAddPrinterAlt: 'PrintOps form for registering a new printer',
+    nexocrm: 'Custom CRM for managing clients, venues and NFC plates, featuring QR Code onboarding, sales funnel, Google review monitoring, order tracking and audit logs.',
+    nexocrmTag: 'Full stack CRM',
+    nexocrmAlt: 'NexoCRM main dashboard with sales metrics, monthly chart and NFC plates',
     meucv: 'A web app that adapts PDF or DOCX resumes to job descriptions with ATS-focused AI rewriting, preserving facts and letting candidates review every result.',
     meucvTag: 'Web application',
     meucvDemo: 'Visit application',
     meucvAlt: 'meuCV homepage highlighting ATS-focused resume adaptation',
     orbe: 'An intelligent climate and operational monitoring hub: it queries a ZIP code, combines address, geolocation and weather data, and classifies attention levels.',
     orbeTag: 'Academic project',
-    orbeRepo: 'View repository',
     orbeAlt: 'ORBE dashboard with weather readings and alert classification',
-    printops: 'A monitoring platform for hospital environments: SNMP collection, automatic discovery, real-time dashboard, historical metrics, toner, image unit and JWT authentication.',
-    printopsRepo: 'View repository',
-    printopsImages: 'Navigate PrintOps images',
-    printopsDashboardAlt: 'PrintOps dashboard with printer fleet metrics',
-    printopsTableAlt: 'Table of printers monitored by PrintOps',
-    printopsDiscoveryAlt: 'PrintOps printer discovery screen with an SNMP scan in progress',
-    printopsAddPrinterAlt: 'PrintOps form for registering a new printer',
     financy: 'A SaaS platform for personal finance, with transactions, accounts, cards, categories, imports and automations.',
+    financyTag: 'Product in progress',
     financyDashboardAlt: 'Financy dashboard with an overview of personal finances',
     nexahelp: 'An AI-powered corporate copilot for querying internal procedures and policies with verifiable sources.',
     nexahelpTag: 'Academic project',
-    nexahelpImages: 'Navigate NexaHelp images',
+    nexahelpImages: 'Navigate through NexaHelp images',
     nexahelpLandingAlt: 'NexaHelp AI landing page',
     nexahelpAssistantAlt: 'NexaHelp AI corporate assistant',
+    gama: 'Interactive landing page and catalog for an artisanal scented candle brand, featuring scent and finish selection, an order bag and smooth animations.',
+    gamaTag: 'Landing page · Catalog',
+    gamaAlt: 'GAMA Velas Aromáticas landing page highlighting the Sakura candle',
+    amanda: 'Institutional landing page for in-home veterinary care in São Paulo, presenting services, background and direct WhatsApp scheduling.',
+    amandaAlt: 'Home-visit veterinarian Dra. Amanda Molter landing page',
     landingPage: 'An institutional landing page for a law firm, focused on clarity, trust and contact conversion.',
     landingPageTag: 'Landing page',
     almeidaAlt: 'Almeida Junior law firm landing page',
-    visitSite: 'Visit site',
-    stackLabel: '03 — Stack',
+    stackLabel: '04 — Stack',
     stackTitle: 'Tools that are part of my everyday work.',
-    stackText: 'A continuously evolving foundation, chosen to solve problems with clarity and consistency.',
-    experienceLabel: '04 — Journey',
+    stackText: 'A continuously evolving foundation, chosen to solve problems with clarity, consistency and room to learn.',
+    stackBuild: 'Build',
+    stackData: 'Connect data',
+    stackShip: 'Operate and ship',
+    experienceLabel: '05 — Journey',
     experienceTitle: 'Experience connecting people, systems and solutions.',
     current: 'Current',
     itRole: 'IT Technician',
@@ -181,12 +261,9 @@ const content = {
     location: 'Bertioga, São Paulo',
     degree: 'Higher education · Artificial Intelligence and Digital Automation',
     degreeStatus: 'In progress',
-    factProjects: 'independent projects',
-    factYears: 'years in technology',
-    factLearning: 'love of learning',
-    contactLabel: '05 — Let’s talk?',
+    contactLabel: '06 — Let’s talk?',
     contactTitle: <>Have an interesting problem?<br /><em>Let’s build something.</em></>,
-    contactText: 'I am open to opportunities, projects and conversations about technology.',
+    contactText: 'I am open to opportunities, projects and conversations about technology. The first step is simple: message me on WhatsApp.',
     email: 'Send an email',
     resume: 'Download resume',
     resumeLink: 'Resume',
@@ -195,31 +272,63 @@ const content = {
   }
 }
 
-const stack = ['Python', 'FastAPI', 'React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'MongoDB', 'Supabase', 'Docker', 'Git', 'n8n', 'Codex', 'OpenCode']
-const publicAsset = (file) => `${import.meta.env.BASE_URL}${file}`
-const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
-const scrambleCharacters = '0123456789+-∞'
-const scrambleDuration = 1500
-const scrambleRevealStagger = 1000
-const getScrambledValue = (value) => Array.from(value, () => scrambleCharacters[Math.floor(Math.random() * scrambleCharacters.length)]).join('')
-const typewriterSpeed = 45
-const typewriterEraseSpeed = 30
-const typewriterPhraseHold = 2500
-const typewriterPhrasePause = 180
-const randomPhraseIndex = (currentIndex, total) => {
-  if (total < 2) return currentIndex
-
-  let nextIndex = currentIndex
-  while (nextIndex === currentIndex) nextIndex = Math.floor(Math.random() * total)
-  return nextIndex
-}
+const publicAsset = (file) => import.meta.env.BASE_URL + file
 const siteUrl = 'https://gabriel-arnon.github.io/portfolio/'
-const socialImageUrl = `${siteUrl}profile.jpeg`
-const codexIcon = {
-  path: 'M8.086.457a6.105 6.105 0 0 1 3.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 0 0 .107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 0 1-.18 1.631.167.167 0 0 0 .04.155 5.982 5.982 0 0 1 1.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 0 1-2.934 1.851.162.162 0 0 0-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 0 0-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 0 1-2.595-.622 6.058 6.058 0 0 1-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 0 1-.495-1.283 6.11 6.11 0 0 1-.017-3.064.166.166 0 0 0 .008-.074.115.115 0 0 0-.037-.064 5.958 5.958 0 0 1-1.38-2.202 5.196 5.196 0 0 1-.333-1.589 6.915 6.915 0 0 1 .188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 0 0 .087-.087A6.016 6.016 0 0 1 5.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 0 0-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 0 0 1.46.864l1.94-3.272a.849.849 0 0 0 .007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 0 0 0 1.695h4.848a.849.849 0 0 0 0-1.696h-4.848z',
-  hex: 'F1ECEC',
-  fillRule: 'evenodd'
+const socialImageUrl = siteUrl + 'og-image.png'
+const whatsappNumber = '5513974096507'
+const emailAddress = 'gabriel.drtroll@gmail.com'
+const navTargets = ['inicio', 'projetos', 'sobre', 'experiencia', 'contato']
+
+const whatsappMessages = {
+  pt: 'Olá, Gabriel! Vim pelo seu portfólio e gostaria de conversar sobre uma oportunidade ou projeto.',
+  en: 'Hi Gabriel! I found your portfolio and would like to talk about an opportunity or project.'
 }
+
+const getWhatsAppHref = (language) => 'https://wa.me/' + whatsappNumber + '?text=' + encodeURIComponent(whatsappMessages[language])
+
+const getEmailHref = (language) => {
+  const subject = language === 'en' ? 'Portfolio conversation' : 'Conversa sobre portfólio'
+  const body = language === 'en'
+    ? 'Hi Gabriel, I found your portfolio and would like to talk about an opportunity or project.'
+    : 'Olá Gabriel, encontrei seu portfólio e gostaria de conversar sobre uma oportunidade ou projeto.'
+  return 'mailto:' + emailAddress + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
+}
+
+const getInitialLanguage = () => {
+  const queryLanguage = new URLSearchParams(window.location.search).get('lang')
+  if (queryLanguage === 'en' || queryLanguage === 'pt') return queryLanguage
+
+  try {
+    return window.localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'pt'
+  } catch {
+    return 'pt'
+  }
+}
+
+const getInitialTheme = () => {
+  try {
+    const savedTheme = window.localStorage.getItem('portfolio-theme')
+    if (savedTheme === 'dark' || savedTheme === 'light') return savedTheme
+  } catch {
+    // Storage may be unavailable in private browsing contexts.
+  }
+
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+const updateLanguageUrl = (language) => {
+  const url = new URL(window.location.href)
+  if (language === 'en') url.searchParams.set('lang', 'en')
+  else url.searchParams.delete('lang')
+  window.history.replaceState(null, '', url.pathname + url.search + url.hash)
+}
+
+const trackEvent = (name, props = {}) => {
+  if (typeof window.plausible === 'function') window.plausible(name, { props })
+}
+
+const prefersReducedMotion = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
+
 const toolIcons = {
   Python: siPython,
   FastAPI: siFastapi,
@@ -232,18 +341,49 @@ const toolIcons = {
   Supabase: siSupabase,
   Docker: siDocker,
   Git: siGit,
-  n8n: siN8n,
-  Codex: codexIcon,
-  OpenCode: siOpencode
+  n8n: siN8n
 }
+
+const stackGroups = [
+  {
+    labelKey: 'stackBuild',
+    items: ['Python', 'FastAPI', 'React', 'Next.js', 'TypeScript', 'Node.js']
+  },
+  {
+    labelKey: 'stackData',
+    items: ['PostgreSQL', 'MongoDB', 'Supabase']
+  },
+  {
+    labelKey: 'stackShip',
+    items: ['Docker', 'Git', 'n8n']
+  }
+]
+
 const meucvShot = {
   src: publicAsset('meucv-home.png'),
   altKey: 'meucvAlt'
 }
+
 const orbeShot = {
   src: publicAsset('orbe-dashboard.png'),
   altKey: 'orbeAlt'
 }
+
+const lookmatchShots = [
+  {
+    src: publicAsset('lookmatch/lookmatch-discovery.webp'),
+    altKey: 'lookmatchDiscoveryAlt'
+  },
+  {
+    src: publicAsset('lookmatch/lookmatch-selection.webp'),
+    altKey: 'lookmatchSelectionAlt'
+  },
+  {
+    src: publicAsset('lookmatch/lookmatch-favorites.webp'),
+    altKey: 'lookmatchFavoritesAlt'
+  }
+]
+
 const printopsShots = [
   {
     src: publicAsset('printops-dashboard.png'),
@@ -262,6 +402,7 @@ const printopsShots = [
     altKey: 'printopsAddPrinterAlt'
   }
 ]
+
 const nexahelpShots = [
   {
     src: publicAsset('nexahelp.png'),
@@ -272,91 +413,158 @@ const nexahelpShots = [
     altKey: 'nexahelpAssistantAlt'
   }
 ]
+
 const financyShot = {
   src: publicAsset('financy.png'),
   altKey: 'financyDashboardAlt'
 }
+
+const nexocrmShot = {
+  src: publicAsset('nexocrm.png'),
+  altKey: 'nexocrmAlt'
+}
+
+const gamaShot = {
+  src: publicAsset('gama-velas.png'),
+  altKey: 'gamaAlt'
+}
+
+const amandaShot = {
+  src: publicAsset('dra-amanda-molter.png'),
+  altKey: 'amandaAlt'
+}
+
 const featuredProjects = [
   {
-    id: 'meucv',
-    name: 'meuCV',
-    cardClass: 'project-meucv',
-    artClass: 'meucv-art',
-    shots: [meucvShot],
-    statusKey: 'meucvTag',
-    descriptionKey: 'meucv',
-    tech: ['Next.js', 'OpenAI', 'PostgreSQL', 'NextAuth', 'GSAP'],
-    links: [{ href: 'https://meucv-production.up.railway.app/', labelKey: 'meucvDemo' }]
-  },
-  {
-    id: 'orbe',
-    name: 'ORBE',
-    cardClass: 'project-orbe',
-    artClass: 'orbe-art',
-    shots: [orbeShot],
-    statusKey: 'orbeTag',
-    descriptionKey: 'orbe',
-    tech: ['Node.js', 'JavaScript', 'BrasilAPI', 'Open-Meteo', 'Airtable'],
-    links: [{ href: 'https://github.com/gabriel-arnon/ORBE', labelKey: 'orbeRepo' }]
+    id: 'lookmatch',
+    name: 'LookMatch',
+    statusKey: 'lookmatchTag',
+    descriptionKey: 'lookmatch',
+    theme: 'case-lookmatch',
+    imagesKey: 'lookmatchImages',
+    shots: lookmatchShots,
+    tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Drizzle', 'GSAP'],
+    detailKeys: {
+      problem: 'lookmatchProblem',
+      build: 'lookmatchBuild',
+      evidence: 'lookmatchEvidence'
+    },
+    links: [
+      { href: 'https://lookmatch.com.br/', labelKey: 'visitProduct', type: 'product' }
+    ]
   },
   {
     id: 'printops',
     name: 'PrintOps',
-    cardClass: 'project-dark',
-    artClass: 'printops-art',
-    shots: printopsShots,
-    imagesKey: 'printopsImages',
-    backdrop: true,
-    statusKey: 'inProgress',
+    statusKey: 'printopsTag',
     descriptionKey: 'printops',
-    tech: ['Python', 'FastAPI', 'React', 'PostgreSQL', 'SNMP'],
-    links: [{ href: 'https://github.com/gabriel-arnon/PrintOps', labelKey: 'printopsRepo' }]
+    theme: 'case-printops',
+    shots: printopsShots,
+    tech: ['Python', 'FastAPI', 'React', 'SNMP', 'JWT'],
+    detailKeys: {
+      problem: 'printopsProblem',
+      build: 'printopsBuild',
+      evidence: 'printopsEvidence'
+    },
+    links: [{ href: 'https://github.com/gabriel-arnon/PrintOps', labelKey: 'repository', type: 'repository' }]
+  }
+]
+
+const projectGrid = [
+  {
+    id: 'nexocrm',
+    name: 'NexoCRM',
+    statusKey: 'nexocrmTag',
+    descriptionKey: 'nexocrm',
+    theme: 'project-nexocrm',
+    shots: [nexocrmShot],
+    tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker'],
+    privateRepo: true,
+    links: []
+  },
+  {
+    id: 'meucv',
+    name: 'meuCV',
+    statusKey: 'meucvTag',
+    descriptionKey: 'meucv',
+    theme: 'project-meucv',
+    shots: [meucvShot],
+    tech: ['Next.js', 'OpenAI', 'PostgreSQL', 'NextAuth', 'GSAP'],
+    links: [{ href: 'https://meucv-production.up.railway.app/', labelKey: 'meucvDemo', type: 'product' }]
   },
   {
     id: 'nexahelp',
     name: 'NexaHelp AI',
-    cardClass: 'project-nexa',
-    artClass: 'nexa-art',
-    shots: nexahelpShots,
-    imagesKey: 'nexahelpImages',
     statusKey: 'nexahelpTag',
     descriptionKey: 'nexahelp',
+    theme: 'project-nexa',
+    shots: nexahelpShots,
     tech: ['React', 'TypeScript', 'TanStack', 'OpenAI', 'Vitest'],
     links: [
-      { href: 'https://github.com/gabriel-arnon/nexahelp', label: 'GitHub' },
-      { href: 'https://nexahelp.vercel.app/', labelKey: 'visitSite' }
+      { href: 'https://github.com/gabriel-arnon/nexahelp', label: 'GitHub', type: 'repository' },
+      { href: 'https://nexahelp.vercel.app/', labelKey: 'visitSite', type: 'product' }
     ]
   },
   {
-    id: 'almeida',
-    name: 'Almeida Junior Advogado',
-    cardClass: 'project-almeida',
-    artClass: 'almeida-art',
-    shots: [{ src: publicAsset('almeidajunior.png'), altKey: 'almeidaAlt' }],
-    statusKey: 'landingPageTag',
-    descriptionKey: 'landingPage',
-    tech: ['Next.js', 'TypeScript', 'Tailwind', 'Playwright'],
-    links: [
-      { href: 'https://github.com/gabriel-arnon/almeida-junior-advogado', label: 'GitHub' },
-      { href: 'https://www.almeidajunioradvogado.com.br', labelKey: 'visitSite' }
-    ]
+    id: 'orbe',
+    name: 'ORBE',
+    statusKey: 'orbeTag',
+    descriptionKey: 'orbe',
+    theme: 'project-orbe',
+    shots: [orbeShot],
+    tech: ['Node.js', 'JavaScript', 'BrasilAPI', 'Open-Meteo', 'Airtable'],
+    links: [{ href: 'https://github.com/gabriel-arnon/ORBE', labelKey: 'repository', type: 'repository' }]
   },
   {
     id: 'financy',
     name: 'Financy',
-    cardClass: 'project-accent',
-    artClass: 'financy-art',
-    shots: [financyShot],
-    statusKey: 'inProgress',
+    statusKey: 'financyTag',
     descriptionKey: 'financy',
+    theme: 'project-financy',
+    shots: [financyShot],
     tech: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase'],
     links: []
+  },
+  {
+    id: 'gama-velas',
+    name: 'GAMA Velas Aromáticas',
+    statusKey: 'gamaTag',
+    descriptionKey: 'gama',
+    theme: 'project-gama',
+    shots: [gamaShot],
+    tech: ['HTML', 'CSS', 'JavaScript', 'GSAP'],
+    links: [{ href: 'https://gama-velas-aromaticas.netlify.app/', labelKey: 'visitSite', type: 'product' }]
+  },
+  {
+    id: 'dra-amanda-molter',
+    name: 'Dra. Amanda Molter',
+    statusKey: 'landingPageTag',
+    descriptionKey: 'amanda',
+    theme: 'project-amanda',
+    shots: [amandaShot],
+    tech: ['HTML', 'CSS', 'JavaScript', 'SEO'],
+    links: [{ href: 'https://dra-amanda-molter-vet.netlify.app/', labelKey: 'visitSite', type: 'product' }]
+  },
+  {
+    id: 'almeida',
+    name: 'Almeida Junior Advogado',
+    statusKey: 'landingPageTag',
+    descriptionKey: 'landingPage',
+    theme: 'project-almeida',
+    shots: [{ src: publicAsset('almeidajunior.png'), altKey: 'almeidaAlt' }],
+    tech: ['Next.js', 'TypeScript', 'Tailwind', 'Playwright'],
+    links: [
+      { href: 'https://github.com/gabriel-arnon/almeida-junior-advogado', label: 'GitHub', type: 'repository' },
+      { href: 'https://www.almeidajunioradvogado.com.br', labelKey: 'visitSite', type: 'product' }
+    ]
   }
 ]
-const featuredProjectCount = featuredProjects.length
+
+const projectCount = featuredProjects.length + projectGrid.length
+const currentYear = new Date().getFullYear()
 
 function Arrow({ diagonal = false }) {
-  return <span className={diagonal ? 'arrow arrow-diagonal' : 'arrow'}>↗</span>
+  return <span className={diagonal ? 'arrow arrow-diagonal' : 'arrow'} aria-hidden="true">{diagonal ? '↗' : '→'}</span>
 }
 
 function SocialIcon({ name }) {
@@ -375,258 +583,212 @@ function SocialIcon({ name }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.8h8.2L19 7.6v13.6H6z" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M14 2.8v5h5M9 12h7M9 15.5h7" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
 }
 
-function ToolIcon({ name }) {
-  const icon = toolIcons[name]
-  if (!icon) return null
+function ThemeIcon({ theme }) {
+  if (theme === 'dark') {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.5" /><path d="M12 2.5v2M12 19.5v2M4.7 4.7l1.4 1.4M17.9 17.9l1.4 1.4M2.5 12h2M19.5 12h2M4.7 19.3l1.4-1.4M17.9 6.1l1.4-1.4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
+  }
 
-  const color = icon.hex === '000000' ? 'var(--paper)' : `#${icon.hex}`
-  return <svg className="tool-icon" viewBox="0 0 24 24" aria-hidden="true" style={{ color }}><path d={icon.path} fill="currentColor" fillRule={icon.fillRule} /></svg>
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" /></svg>
 }
 
-function TypewriterTitle({ firstLine, secondLines, reduceMotion }) {
-  const initialSecond = secondLines[0] ?? ''
-  const longestSecond = secondLines.reduce((longest, line) => line.length > longest.length ? line : longest, initialSecond)
-  const [visibleFirst, setVisibleFirst] = useState(() => reduceMotion ? firstLine : '')
-  const [visibleSecond, setVisibleSecond] = useState(() => reduceMotion ? initialSecond : '')
+function ToolIcon({ name }) {
+  const icon = toolIcons[name]
+  if (!icon) return <span className="tool-icon-fallback" aria-hidden="true">{name.slice(0, 1)}</span>
+
+  return <svg className="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icon.path} fill="currentColor" /></svg>
+}
+
+function Reveal({ as = 'div', className = '', delay = 0, children }) {
+  const elementRef = useRef(null)
+  const [visible, setVisible] = useState(prefersReducedMotion)
 
   useEffect(() => {
-    if (reduceMotion) {
-      setVisibleFirst(firstLine)
-      setVisibleSecond(initialSecond)
+    if (prefersReducedMotion()) {
+      setVisible(true)
       return undefined
     }
 
-    const firstCharacters = Array.from(firstLine)
-    let firstIndex = 0
-    let phraseIndex = 0
-    let characterIndex = 0
-    let phase = 'typing-first'
-    let timerId = 0
-    let stopped = false
-
-    const schedule = (delay) => {
-      timerId = window.setTimeout(advance, delay)
+    const element = elementRef.current
+    if (!element || typeof IntersectionObserver === 'undefined') {
+      setVisible(true)
+      return undefined
     }
 
-    const advance = () => {
-      if (stopped) return
-
-      if (phase === 'typing-first' && firstIndex < firstCharacters.length) {
-        firstIndex += 1
-        setVisibleFirst(firstCharacters.slice(0, firstIndex).join(''))
-        schedule(typewriterSpeed)
-        return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true)
+        observer.disconnect()
       }
+    }, { threshold: 0.12 })
 
-      if (phase === 'typing-first') phase = 'typing-phrase'
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
 
-      const phraseCharacters = Array.from(secondLines[phraseIndex] ?? '')
-      if (phase === 'typing-phrase' && characterIndex < phraseCharacters.length) {
-        characterIndex += 1
-        setVisibleSecond(phraseCharacters.slice(0, characterIndex).join(''))
-        schedule(typewriterSpeed)
-        return
-      }
+  const Tag = as
+  const classes = ['reveal', visible ? 'is-visible' : '', className].filter(Boolean).join(' ')
 
-      if (phase === 'typing-phrase') {
-        phase = 'holding'
-        schedule(typewriterPhraseHold)
-        return
-      }
+  return <Tag ref={elementRef} className={classes} style={{ '--reveal-delay': delay + 's' }}>{children}</Tag>
+}
 
-      if (phase === 'holding') {
-        phase = 'erasing'
-        characterIndex = phraseCharacters.length
-      }
+function ExternalLink({ href, children, className = '', ariaLabel, onClick }) {
+  return <a className={className} href={href} target="_blank" rel="noreferrer" aria-label={ariaLabel} onClick={onClick}>{children}</a>
+}
 
-      if (phase === 'erasing' && characterIndex > 0) {
-        characterIndex -= 1
-        setVisibleSecond(phraseCharacters.slice(0, characterIndex).join(''))
-        schedule(typewriterEraseSpeed)
-        return
-      }
+function ProjectLinks({ project, t, featured = false }) {
+  if (!project.links.length && !project.privateRepo) return null
 
-      if (phase === 'erasing') {
-        phraseIndex = randomPhraseIndex(phraseIndex, secondLines.length)
-        characterIndex = 0
-        phase = 'pause'
-        schedule(typewriterPhrasePause)
-        return
-      }
-
-      phase = 'typing-phrase'
-      schedule(typewriterSpeed)
-    }
-
-    setVisibleFirst('')
-    setVisibleSecond('')
-    schedule(typewriterSpeed)
-
-    return () => {
-      stopped = true
-      window.clearTimeout(timerId)
-    }
-  }, [firstLine, initialSecond, reduceMotion, secondLines])
-
-  const firstLineComplete = visibleFirst === firstLine
   return (
-    <h1 aria-label={`${firstLine} ${initialSecond}`}>
-      <span>{visibleFirst}{!reduceMotion && !firstLineComplete && <span className="typewriter-caret" aria-hidden="true" />}</span>
-      <br />
-      <span className="typewriter-line">
-        <span className="typewriter-line-measure" aria-hidden="true">{longestSecond}</span>
-        <em className="typewriter-line-visible">{visibleSecond}{!reduceMotion && firstLineComplete && <span className="typewriter-caret" aria-hidden="true" />}</em>
-      </span>
-    </h1>
+    <div className={featured ? 'case-links' : 'project-links'} aria-label={t.caseLinksTitle}>
+      {project.links.map((link) => {
+        const label = link.labelKey ? t[link.labelKey] : link.label
+        return (
+          <ExternalLink
+            className="text-link"
+            href={link.href}
+            key={link.href}
+            onClick={() => trackEvent('portfolio_project_click', { project: project.id, destination: link.type || 'link' })}
+          >
+            {label}<Arrow diagonal />
+          </ExternalLink>
+        )
+      })}
+      {project.privateRepo && <span className="project-note-private">{t.privateRepository}</span>}
+    </div>
   )
 }
 
-function ScrambleStat({ value, label, index, revealDelay }) {
-  const valueRef = useRef(null)
-  const reduceMotion = prefersReducedMotion()
-  const [initialValue] = useState(() => reduceMotion ? value : getScrambledValue(value))
+function ProjectMedia({ project, t, featured = false }) {
+  const [shotIndex, setShotIndex] = useState(0)
+  const activeShot = project.shots[shotIndex]
+  const hasGallery = project.shots.length > 1
 
-  useEffect(() => {
-    const element = valueRef.current
-    if (!element) return undefined
-    if (reduceMotion || !('IntersectionObserver' in window)) {
-      element.textContent = value
-      return undefined
-    }
+  const selectShot = (index) => {
+    setShotIndex(index)
+    trackEvent('portfolio_gallery_view', { project: project.id, image: index + 1 })
+  }
 
-    let frameId = 0
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-
-      observer.disconnect()
-      const startedAt = performance.now()
-      const animate = (now) => {
-        const progress = Math.min(Math.max((now - startedAt - revealDelay) / scrambleDuration, 0), 1)
-        const settledCharacters = Math.floor(progress * value.length)
-        element.textContent = Array.from(value, (character, characterIndex) => {
-          if (characterIndex < settledCharacters) return character
-          return scrambleCharacters[Math.floor(Math.random() * scrambleCharacters.length)]
-        }).join('')
-
-        if (progress < 1) {
-          frameId = requestAnimationFrame(animate)
-        } else {
-          element.textContent = value
-        }
-      }
-
-      frameId = requestAnimationFrame(animate)
-    }, { threshold: 0.65 })
-
-    observer.observe(element)
-    return () => {
-      observer.disconnect()
-      cancelAnimationFrame(frameId)
-    }
-  }, [reduceMotion, revealDelay, value])
+  if (!featured) {
+    return (
+      <div className={'project-card-media ' + project.theme}>
+        <img src={activeShot.src} alt={t[activeShot.altKey]} loading="lazy" />
+        <span className="project-card-overlay" aria-hidden="true" />
+      </div>
+    )
+  }
 
   return (
-    <motion.div
-      className="about-fact"
-      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.65 }}
-      transition={reduceMotion ? undefined : { duration: 0.55, delay: index * 0.1 }}
+    <div className={'case-media ' + project.theme} role="group" aria-label={project.name}>
+      <div className="case-media-main">
+        <span className="case-media-index">{String(shotIndex + 1).padStart(2, '0')} / {String(project.shots.length).padStart(2, '0')}</span>
+        <img src={activeShot.src} alt={t[activeShot.altKey]} fetchPriority={project.id === 'lookmatch' ? 'high' : undefined} />
+      </div>
+      {hasGallery && (
+        <div className="case-media-thumbs" aria-label={t[project.imagesKey || 'printopsImages']}>
+          {project.shots.map((shot, index) => (
+            <button
+              className={index === shotIndex ? 'active' : ''}
+              type="button"
+              key={shot.src}
+              aria-label={t[shot.altKey]}
+              aria-current={index === shotIndex ? 'true' : undefined}
+              onClick={() => selectShot(index)}
+            >
+              <img src={shot.src} alt="" aria-hidden="true" loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function WhatsAppButton({ href, t, className = '' }) {
+  return (
+    <ExternalLink
+      className={['button', 'button-whatsapp', className].filter(Boolean).join(' ')}
+      href={href}
+      ariaLabel={t.whatsappLabel}
+      onClick={() => trackEvent('portfolio_whatsapp_click', { placement: className || 'default' })}
     >
-      <strong ref={valueRef} aria-label={value}>{reduceMotion ? value : initialValue}</strong>
-      <span>{label}</span>
-    </motion.div>
+      <span className="whatsapp-glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path fill="currentColor" d={siWhatsapp.path} /></svg>
+      </span>
+      {t.heroPrimaryCta}
+      <Arrow diagonal />
+    </ExternalLink>
+  )
+}
+
+function FeaturedCase({ project, index, t }) {
+  return (
+    <Reveal as="article" className={'featured-case ' + project.theme} delay={index * 0.08}>
+      <div className="featured-case-top">
+        <div className="case-copy">
+          <div className="case-meta">
+            <span className="case-number">{String(index + 1).padStart(2, '0')}</span>
+            <span className="project-status">{t[project.statusKey]}</span>
+          </div>
+          <h3>{project.name}</h3>
+          <p className="case-summary">{t[project.descriptionKey]}</p>
+          <ProjectLinks project={project} t={t} featured />
+        </div>
+        <ProjectMedia project={project} t={t} featured />
+      </div>
+      <div className="case-details">
+        <div className="case-detail">
+          <span className="case-detail-number">01</span>
+          <h4>{t.caseProblemTitle}</h4>
+          <p>{t[project.detailKeys.problem]}</p>
+        </div>
+        <div className="case-detail">
+          <span className="case-detail-number">02</span>
+          <h4>{t.caseBuildTitle}</h4>
+          <p>{t[project.detailKeys.build]}</p>
+        </div>
+        <div className="case-detail">
+          <span className="case-detail-number">03</span>
+          <h4>{t.caseEvidenceTitle}</h4>
+          <p>{t[project.detailKeys.evidence]}</p>
+        </div>
+      </div>
+      <div className="project-tech case-tech">
+        {project.tech.map((item) => <span key={item}>{item}</span>)}
+      </div>
+    </Reveal>
   )
 }
 
 function ProjectCard({ project, index, t }) {
-  const [shotIndex, setShotIndex] = useState(0)
-  const activeShot = project.shots[shotIndex]
-  const hasGallery = project.shots.length > 1
-  const reduceMotion = prefersReducedMotion()
-  const linkLabel = (link) => link.labelKey ? t[link.labelKey] : link.label
-
   return (
-    <motion.article className={`project-card ${project.cardClass}`} whileHover={reduceMotion ? undefined : { y: -8 }} transition={reduceMotion ? undefined : { duration: 0.25 }}>
-      <div className={`project-art ${project.artClass} screenshot-art`}>
-        {project.backdrop && <img className="project-screenshot-backdrop" src={activeShot.src} alt="" aria-hidden="true" />}
-        {hasGallery ? (
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.img className="project-screenshot" key={activeShot.src} src={activeShot.src} alt={t[activeShot.altKey]} initial={reduceMotion ? false : { opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.28 }} />
-          </AnimatePresence>
-        ) : (
-          <img className="project-screenshot" src={activeShot.src} alt={t[activeShot.altKey]} />
-        )}
-        <div className="screenshot-shade" />
-        {hasGallery && <div className="shot-controls" aria-label={t[project.imagesKey]}>
-          <button type="button" aria-label={t.previousImage} onClick={(event) => { event.stopPropagation(); setShotIndex((current) => (current - 1 + project.shots.length) % project.shots.length) }}>←</button>
-          <span>{String(shotIndex + 1).padStart(2, '0')} / {String(project.shots.length).padStart(2, '0')}</span>
-          <button type="button" aria-label={t.nextImage} onClick={(event) => { event.stopPropagation(); setShotIndex((current) => (current + 1) % project.shots.length) }}>→</button>
-        </div>}
-        <span className="art-index">{String(index + 1).padStart(2, '0')}</span>
+    <Reveal as="article" className={'project-card ' + project.theme} delay={(index % 2) * 0.08}>
+      <ProjectMedia project={project} t={t} />
+      <div className="project-card-body">
+        <div className="project-card-heading">
+          <span className="project-card-number">{String(index + 1).padStart(2, '0')}</span>
+          <span className="project-status">{t[project.statusKey]}</span>
+        </div>
+        <h3>{project.name}</h3>
+        <p>{t[project.descriptionKey]}</p>
+        <div className="project-tech">
+          {project.tech.map((item) => <span key={item}>{item}</span>)}
+        </div>
+        <ProjectLinks project={project} t={t} />
       </div>
-      <div className="project-info"><div><span className="project-tag">{t[project.statusKey]}</span><h3>{project.name}</h3></div><span className="project-arrow">↗</span><p>{t[project.descriptionKey]}</p><div className="project-tech">{project.tech.map((item) => <span key={item}>{item}</span>)}</div>{project.links.length === 1 && <a className="project-repo" href={project.links[0].href} target="_blank" rel="noreferrer">{linkLabel(project.links[0])}<Arrow diagonal /></a>}{project.links.length > 1 && <div className="project-links">{project.links.map((link) => <a className="project-repo" href={link.href} target="_blank" rel="noreferrer" key={link.href}>{linkLabel(link)} <Arrow diagonal /></a>)}</div>}</div>
-    </motion.article>
+    </Reveal>
   )
 }
 
 function App() {
-  const [language, setLanguage] = useState(() => {
-    try {
-      return window.localStorage.getItem('portfolio-language') === 'en' ? 'en' : 'pt'
-    } catch {
-      return 'pt'
-    }
-  })
+  const [language, setLanguage] = useState(getInitialLanguage)
+  const [theme, setTheme] = useState(getInitialTheme)
   const [menuOpen, setMenuOpen] = useState(false)
   const [imageFailed, setImageFailed] = useState(false)
-  const heroRef = useRef(null)
-  const projectsSectionRef = useRef(null)
-  const projectsTrackRef = useRef(null)
-  const projectDragRef = useRef({ active: false, axis: null, startX: 0, startY: 0, startScrollLeft: 0, moved: false })
+  const menuToggleRef = useRef(null)
+  const lastFocusedRef = useRef(null)
   const t = content[language]
-  const reduceMotion = prefersReducedMotion()
-
-  useEffect(() => {
-    if (prefersReducedMotion()) return undefined
-
-    const ctx = gsap.context(() => {
-      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      intro
-        .from('.site-header', { y: -24, opacity: 0, duration: 0.8 })
-        .from('.hero-copy > *', { y: 32, duration: 0.8, stagger: 0.1 }, '-=0.35')
-        .from('.hero-visual', { x: 36, duration: 1 }, '-=0.7')
-        .from('.hero-meta', { y: 16, duration: 0.5 }, '-=0.55')
-
-      gsap.to('.hero-orbit', {
-        rotation: 360,
-        duration: 28,
-        ease: 'none',
-        repeat: -1
-      })
-
-      gsap.to('.hero-photo', {
-        y: -10,
-        duration: 4,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true
-      })
-
-      gsap.utils.toArray('.reveal-line').forEach((line) => {
-        gsap.from(line, {
-          scrollTrigger: undefined,
-          y: 24,
-          opacity: 0,
-          duration: 0.7,
-          ease: 'power2.out',
-          delay: 0.08
-        })
-      })
-    }, heroRef)
-
-    return () => ctx.revert()
-  }, [])
+  const whatsappHref = getWhatsAppHref(language)
+  const emailHref = getEmailHref(language)
 
   useEffect(() => {
     try {
@@ -637,229 +799,282 @@ function App() {
 
     document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en'
     document.title = t.pageTitle
+    updateLanguageUrl(language)
+
     const localizedMeta = {
       'meta[name="description"]': t.pageDescription,
       'meta[property="og:title"]': t.pageTitle,
       'meta[property="og:description"]': t.pageDescription,
-      'meta[property="og:url"]': siteUrl,
+      'meta[property="og:url"]': language === 'en' ? siteUrl + '?lang=en' : siteUrl,
       'meta[property="og:image"]': socialImageUrl,
+      'meta[property="og:image:alt"]': t.heroTitleAccent,
       'meta[name="twitter:title"]': t.pageTitle,
       'meta[name="twitter:description"]': t.pageDescription,
       'meta[name="twitter:image"]': socialImageUrl
     }
+
     Object.entries(localizedMeta).forEach(([selector, value]) => {
       document.querySelector(selector)?.setAttribute('content', value)
     })
+
+    document.querySelector('link[rel="alternate"][hreflang="pt-BR"]')?.setAttribute('href', siteUrl)
+    document.querySelector('link[rel="alternate"][hreflang="en"]')?.setAttribute('href', siteUrl + '?lang=en')
   }, [language, t])
 
-  useLayoutEffect(() => {
-    if (prefersReducedMotion()) return undefined
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('portfolio-theme', theme)
+    } catch {
+      // Storage may be unavailable in private browsing contexts.
+    }
 
-    const media = gsap.matchMedia()
-    media.add('(min-width: 801px)', () => {
-      const section = projectsSectionRef.current
-      const track = projectsTrackRef.current
-      if (!section || !track) return undefined
+    document.documentElement.dataset.theme = theme
+    document.documentElement.style.colorScheme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#111311' : '#f1eee7')
+  }, [theme])
 
-      const getHorizontalDistance = () => Math.max(0, track.scrollWidth - track.clientWidth)
-      const tween = gsap.to(track, {
-        scrollLeft: getHorizontalDistance,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: () => `+=${getHorizontalDistance()}`,
-          pin: true,
-          scrub: 1.25,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onToggle: (trigger) => track.classList.toggle('is-scroll-locked', trigger.isActive)
-        }
-      })
+  useEffect(() => {
+    if (!import.meta.env.PROD || !import.meta.env.VITE_PLAUSIBLE_DOMAIN) return undefined
 
-      return () => {
-        track.classList.remove('is-scroll-locked')
-        tween.kill()
-      }
-    })
+    const script = document.createElement('script')
+    script.defer = true
+    script.dataset.domain = import.meta.env.VITE_PLAUSIBLE_DOMAIN
+    script.src = 'https://plausible.io/js/script.js'
+    document.head.appendChild(script)
 
-    return () => media.revert()
+    return () => script.remove()
   }, [])
+
+  useEffect(() => {
+    if (menuOpen) {
+      lastFocusedRef.current = document.activeElement
+      document.body.classList.add('menu-is-open')
+      window.requestAnimationFrame(() => menuToggleRef.current?.focus())
+    } else {
+      document.body.classList.remove('menu-is-open')
+      lastFocusedRef.current?.focus?.()
+      lastFocusedRef.current = null
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.body.classList.remove('menu-is-open')
+    }
+  }, [menuOpen])
 
   const closeMenu = () => setMenuOpen(false)
 
-  const startProjectDrag = (event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return
-    if (event.target.closest?.('button, a')) return
-
-    const track = event.currentTarget
-    projectDragRef.current = { active: true, axis: null, startX: event.clientX, startY: event.clientY, startScrollLeft: track.scrollLeft, moved: false }
-    track.classList.add('is-dragging')
-    track.setPointerCapture(event.pointerId)
+  const handleLanguageChange = (nextLanguage) => {
+    if (nextLanguage === language) return
+    setLanguage(nextLanguage)
+    trackEvent('portfolio_language_change', { language: nextLanguage })
   }
 
-  const moveProjectDrag = (event) => {
-    const drag = projectDragRef.current
-    if (!drag.active) return
-
-    const deltaX = event.clientX - drag.startX
-    const deltaY = event.clientY - drag.startY
-    if (!drag.axis && Math.max(Math.abs(deltaX), Math.abs(deltaY)) > 6) {
-      drag.axis = Math.abs(deltaX) > Math.abs(deltaY) ? 'x' : 'y'
-    }
-    if (drag.axis !== 'x') return
-
-    drag.moved = drag.moved || Math.abs(deltaX) > 4
-    event.preventDefault()
-    event.currentTarget.scrollLeft = drag.startScrollLeft - deltaX
-  }
-
-  const endProjectDrag = (event) => {
-    const track = event.currentTarget
-    if (!projectDragRef.current.active) return
-
-    projectDragRef.current.active = false
-    track.classList.remove('is-dragging')
-    if (track.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId)
-    if (projectDragRef.current.moved) {
-      window.setTimeout(() => {
-        if (!projectDragRef.current.active) projectDragRef.current.moved = false
-      }, 0)
-    }
-  }
-
-  const preventDraggedProjectClick = (event) => {
-    if (!projectDragRef.current.moved) return
-
-    event.preventDefault()
-    event.stopPropagation()
-    projectDragRef.current.moved = false
-  }
-
-  const handleProjectKeyDown = (event) => {
-    if (event.target !== event.currentTarget) return
-
-    const behavior = prefersReducedMotion() ? 'auto' : 'smooth'
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      event.preventDefault()
-      event.currentTarget.scrollBy({ left: event.key === 'ArrowRight' ? event.currentTarget.clientWidth * 0.85 : -event.currentTarget.clientWidth * 0.85, behavior })
-    }
-    if (event.key === 'Home' || event.key === 'End') {
-      event.preventDefault()
-      event.currentTarget.scrollTo({ left: event.key === 'Home' ? 0 : event.currentTarget.scrollWidth, behavior })
-    }
+  const handleThemeChange = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark'
+    setTheme(nextTheme)
+    trackEvent('portfolio_theme_change', { theme: nextTheme })
   }
 
   return (
-    <div className="app-shell" ref={heroRef}>
+    <div className="app-shell" data-theme={theme}>
       <div className="noise" aria-hidden="true" />
       <header className="site-header">
-        <a className="brand" href="#inicio" aria-label={t.brandLabel}>GA<span>.</span></a>
-        <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} aria-label={t.mainNavigation}>
-          {t.nav.map((item, index) => <a href={`#${['inicio', 'sobre', 'projetos', 'experiencia', 'contato'][index]}`} key={item} onClick={closeMenu}>{item}</a>)}
-        </nav>
-        <div className="header-actions">
-          <div className="language-switcher" aria-label={t.languageSelector}>
-            <button className={language === 'pt' ? 'active' : ''} onClick={() => setLanguage('pt')}>PT</button>
-            <span>/</span>
-            <button className={language === 'en' ? 'active' : ''} onClick={() => setLanguage('en')}>EN</button>
+        <div className="site-header-inner section-wrap">
+          <a className="brand" href="#inicio" aria-label={t.brandLabel} onClick={closeMenu}>GA<span>.</span></a>
+          <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} id="main-navigation" aria-label={t.mainNavigation}>
+            {t.nav.map((item, index) => (
+              <a href={'#' + navTargets[index]} key={item} onClick={closeMenu}>{item}</a>
+            ))}
+          </nav>
+          <div className="header-actions">
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={handleThemeChange}
+              aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark}
+              title={theme === 'dark' ? t.switchToLight : t.switchToDark}
+              aria-pressed={theme === 'dark'}
+            >
+              <ThemeIcon theme={theme} />
+              <span>{theme === 'dark' ? t.lightTheme : t.darkTheme}</span>
+            </button>
+            <div className="language-switcher" role="group" aria-label={t.languageSelector}>
+              <button type="button" className={language === 'pt' ? 'active' : ''} aria-pressed={language === 'pt'} onClick={() => handleLanguageChange('pt')}>PT</button>
+              <span aria-hidden="true">/</span>
+              <button type="button" className={language === 'en' ? 'active' : ''} aria-pressed={language === 'en'} onClick={() => handleLanguageChange('en')}>EN</button>
+            </div>
+            <button
+              className="menu-toggle"
+              type="button"
+              ref={menuToggleRef}
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label={menuOpen ? t.closeMenu : t.openMenu}
+              aria-expanded={menuOpen}
+              aria-controls="main-navigation"
+            >
+              <span /><span />
+            </button>
           </div>
-          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? t.closeMenu : t.openMenu} aria-expanded={menuOpen}>
-            <span /><span />
-          </button>
         </div>
       </header>
 
-      <main>
+      {menuOpen && <button className="menu-backdrop" type="button" aria-label={t.closeMenu} onClick={closeMenu} />}
+
+      <main id="conteudo">
         <section className="hero section-wrap" id="inicio">
-          <div className="hero-copy">
-            <div className="eyebrow"><span className="status-dot" />{t.eyebrow}</div>
-            <TypewriterTitle firstLine={t.titleLineOne} secondLines={t.titleLineTwoOptions} reduceMotion={reduceMotion} />
-          </div>
-          <div className="hero-visual">
-            <div className="visual-label label-top">01 / 05</div>
-            <div className="hero-orbit" aria-hidden="true"><span>FULL STACK · AUTOMATION · AI · </span></div>
-            <div className="photo-frame">
-              <div className="hero-socials" aria-label={t.quickLinks}>
-                <a className="hero-social" href="https://github.com/gabriel-arnon" target="_blank" rel="noreferrer" aria-label={t.githubLabel}><span className="social-icon"><SocialIcon name="github" /></span><span>GitHub</span><Arrow diagonal /></a>
-                <a className="hero-social" href="https://www.linkedin.com/in/gabriel-arnon" target="_blank" rel="noreferrer" aria-label={t.linkedinLabel}><span className="social-icon"><SocialIcon name="linkedin" /></span><span>LinkedIn</span><Arrow diagonal /></a>
-                <a className="hero-social" href="mailto:gabriel.drtroll@gmail.com" aria-label={t.sendEmail}><span className="social-icon"><SocialIcon name="mail" /></span><span>Email</span><Arrow diagonal /></a>
-                <a className="hero-social" href={publicAsset('curriculo.pdf')} target="_blank" rel="noreferrer" aria-label={t.openResume}><span className="social-icon"><SocialIcon name="resume" /></span><span>CV</span><Arrow diagonal /></a>
-              </div>
-              {!imageFailed && <img className="hero-photo" src={publicAsset('profile.jpeg')} alt="Gabriel Arnon" onError={() => setImageFailed(true)} />}
-              {imageFailed && <div className="photo-fallback"><strong>GA</strong><span>{t.photoFallback}</span></div>}
-              <div className="photo-caption"><span>Gabriel Arnon</span><span>Bertioga, SP</span></div>
+          <Reveal className="hero-copy">
+            <p className="eyebrow"><span className="status-dot" />{t.heroEyebrow}</p>
+            <h1>{t.heroTitleLine}<span>{t.heroTitleAccent}</span></h1>
+            <p className="hero-description">{t.heroDescription}</p>
+            <div className="hero-actions">
+              <WhatsAppButton href={whatsappHref} t={t} className="hero-whatsapp" />
+              <a className="button button-outline" href="#projetos" onClick={() => trackEvent('portfolio_cases_click', { placement: 'hero' })}>{t.heroSecondaryCta}<Arrow diagonal /></a>
             </div>
-            <div className="visual-label label-bottom">{t.availability}</div>
-          </div>
-          <div className="hero-meta"><span className="scroll-mark" aria-hidden="true">↓</span><span>{t.scroll}</span></div>
+            <div className="hero-trigger"><span className="trigger-dot" />{t.heroTrigger}</div>
+          </Reveal>
+
+          <Reveal className="hero-visual" delay={0.12}>
+            <div className="hero-visual-top"><span>01 / 06</span><span>GA—{currentYear}</span></div>
+            <div className="photo-frame">
+              {!imageFailed && <img className="hero-photo" src={publicAsset('profile.jpeg')} alt="Gabriel Arnon" fetchPriority="high" onError={() => setImageFailed(true)} />}
+              {imageFailed && <div className="photo-fallback"><strong>GA</strong><span>{t.photoFallback}</span></div>}
+              <div className="photo-wash" aria-hidden="true" />
+              <div className="photo-caption"><span>Gabriel Arnon</span><span>Bertioga, SP</span></div>
+              <div className="photo-stamp" aria-hidden="true">FULL<br />STACK</div>
+            </div>
+            <div className="hero-quicklinks" aria-label={t.quickLinks}>
+              <ExternalLink className="quicklink" href="https://github.com/gabriel-arnon" ariaLabel={t.githubLabel}><SocialIcon name="github" /><span>GitHub</span><Arrow diagonal /></ExternalLink>
+              <ExternalLink className="quicklink" href="https://www.linkedin.com/in/gabriel-arnon" ariaLabel={t.linkedinLabel}><SocialIcon name="linkedin" /><span>LinkedIn</span><Arrow diagonal /></ExternalLink>
+              <a className="quicklink" href={emailHref} aria-label={t.sendEmail}><SocialIcon name="mail" /><span>Email</span><Arrow diagonal /></a>
+              <ExternalLink className="quicklink" href={publicAsset('curriculo.pdf')} ariaLabel={t.openResume}><SocialIcon name="resume" /><span>CV</span><Arrow diagonal /></ExternalLink>
+            </div>
+            <div className="hero-availability"><span className="status-dot" />{t.availability}</div>
+          </Reveal>
+
+          <div className="hero-scroll"><span className="scroll-mark">↓</span><span>{t.scroll}</span></div>
         </section>
 
-        <motion.section
-          className="about section-wrap section-grid"
-          id="sobre"
-          initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={reduceMotion ? undefined : { duration: 1, ease: 'power3.out' }}
-        >
-          <div className="section-kicker"><span>{t.aboutLabel}</span><span className="kicker-line" /></div>
-          <div className="about-content">
-            <h2>{t.aboutTitle}</h2>
-            <div className="about-columns"><p>{t.aboutText}</p><p>{t.aboutTextTwo}</p></div>
-            <div className="about-facts"><ScrambleStat value={String(featuredProjectCount).padStart(2, '0')} label={t.factProjects} index={0} revealDelay={0} /><ScrambleStat value="03+" label={t.factYears} index={1} revealDelay={scrambleRevealStagger} /><ScrambleStat value="∞" label={t.factLearning} index={2} revealDelay={scrambleRevealStagger * 2} /></div>
+        <section className="proof-strip section-wrap" aria-label={t.proofLabel}>
+          <div className="proof-intro"><span className="eyebrow">{t.proofLabel}</span><strong>{t.featuredNote}</strong></div>
+          <div className="proof-facts">
+            <div className="proof-fact"><strong>{String(projectCount).padStart(2, '0')}</strong><span>{t.factProjects}</span></div>
+            <div className="proof-fact"><strong>03+</strong><span>{t.factYears}</span></div>
+            <div className="proof-fact"><strong>PT / EN</strong><span>{t.factStack}</span></div>
           </div>
-        </motion.section>
+        </section>
 
-        <section className="projects section-wrap section-grid" id="projetos" ref={projectsSectionRef}>
+        <section className="projects section-wrap section-grid" id="projetos">
           <div className="section-kicker"><span>{t.projectsLabel}</span><span className="kicker-line" /></div>
-          <div className="projects-content">
-            <div className="section-heading"><h2>{t.projectsTitle}</h2><p>{t.projectsText}</p></div>
-            <div className="project-carousel-meta"><span>{t.dragProjects}</span><span aria-hidden="true">↔</span></div>
-            <div className="project-list" ref={projectsTrackRef} role="region" aria-label={t.projectsLabel} tabIndex={0} onPointerDown={startProjectDrag} onPointerMove={moveProjectDrag} onPointerUp={endProjectDrag} onPointerCancel={endProjectDrag} onClickCapture={preventDraggedProjectClick} onKeyDown={handleProjectKeyDown}>
-              {featuredProjects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} t={t} />)}
+          <div className="section-main">
+            <Reveal className="section-heading">
+              <div>
+                <h2>{t.projectsTitle}</h2>
+                <p>{t.projectsText}</p>
+              </div>
+              <span className="section-heading-note">{t.featuredNote}</span>
+            </Reveal>
+
+            <div className="featured-cases">
+              {featuredProjects.map((project, index) => <FeaturedCase key={project.id} project={project} index={index} t={t} />)}
+            </div>
+
+            <Reveal className="other-projects-heading">
+              <div>
+                <span className="eyebrow">{t.otherProjectsLabel}</span>
+                <h3>{t.otherProjectsTitle}</h3>
+              </div>
+              <p>{t.otherProjectsText}</p>
+            </Reveal>
+
+            <div className="project-grid">
+              {projectGrid.map((project, index) => <ProjectCard key={project.id} project={project} index={index + featuredProjects.length} t={t} />)}
             </div>
           </div>
+        </section>
+
+        <section className="about section-wrap section-grid" id="sobre">
+          <div className="section-kicker"><span>{t.aboutLabel}</span><span className="kicker-line" /></div>
+          <Reveal className="section-main about-content">
+            <div className="about-heading">
+              <h2>{t.aboutTitle}</h2>
+              <a className="text-link" href="#experiencia">{t.aboutCta}<Arrow diagonal /></a>
+            </div>
+            <div className="about-columns"><p>{t.aboutText}</p><p>{t.aboutTextTwo}</p></div>
+            <div className="about-facts">
+              <div className="about-fact"><strong>{String(projectCount).padStart(2, '0')}</strong><span>{t.factProjects}</span></div>
+              <div className="about-fact"><strong>03+</strong><span>{t.factYears}</span></div>
+              <div className="about-fact"><strong>∞</strong><span>{t.factCuriosity}</span></div>
+            </div>
+          </Reveal>
         </section>
 
         <section className="stack section-wrap section-grid" id="stack">
           <div className="section-kicker"><span>{t.stackLabel}</span><span className="kicker-line" /></div>
-          <div className="stack-content"><h2>{t.stackTitle}</h2><p>{t.stackText}</p><div className="stack-cloud">{stack.map((item, index) => <motion.span key={item} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.035 }}><ToolIcon name={item} /><span>{item}</span></motion.span>)}</div></div>
+          <Reveal className="section-main stack-content">
+            <div className="section-heading"><h2>{t.stackTitle}</h2><p>{t.stackText}</p></div>
+            <div className="stack-groups">
+              {stackGroups.map((group) => (
+                <div className="stack-group" key={group.labelKey}>
+                  <span className="stack-group-label">{t[group.labelKey]}</span>
+                  <div className="stack-items">
+                    {group.items.map((item) => <span className="stack-item" key={item}><ToolIcon name={item} />{item}</span>)}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
         </section>
 
-        <motion.section
-          className="experience section-wrap section-grid"
-          id="experiencia"
-          initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-          whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={reduceMotion ? undefined : { duration: 1, ease: 'power3.out' }}
-        >
+        <section className="experience section-wrap section-grid" id="experiencia">
           <div className="section-kicker"><span>{t.experienceLabel}</span><span className="kicker-line" /></div>
-          <div className="experience-content">
+          <Reveal className="section-main experience-content">
             <h2>{t.experienceTitle}</h2>
             <div className="timeline">
-              <motion.div className="timeline-item" initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.45 }} transition={reduceMotion ? undefined : { duration: 0.7, delay: 0.15 }}>
+              <div className="timeline-item">
                 <div className="timeline-date">10.2024 — <span>{t.current}</span></div>
                 <div><h3>{t.itRole}</h3><p>{t.intsCompany}</p><small>{t.hospital}</small></div>
-              </motion.div>
-              <motion.div className="timeline-item" initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.45 }} transition={reduceMotion ? undefined : { duration: 0.7, delay: 0.25 }}>
+              </div>
+              <div className="timeline-item">
                 <div className="timeline-date">09.2023 — 08.2024</div>
                 <div><h3>{t.customerRole}</h3><p>{t.linkfortCompany}</p><small>{t.location}</small></div>
-              </motion.div>
-              <motion.div className="timeline-item" initial={reduceMotion ? false : { opacity: 0, y: 18 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.45 }} transition={reduceMotion ? undefined : { duration: 0.7, delay: 0.35 }}>
+              </div>
+              <div className="timeline-item">
                 <div className="timeline-date">08.2025 — 03.2027</div>
                 <div><h3>{t.degree}</h3><p>UniFECAF</p><small>{t.degreeStatus}</small></div>
-              </motion.div>
+              </div>
             </div>
-          </div>
-        </motion.section>
+          </Reveal>
+        </section>
 
-        <section className="contact section-wrap" id="contato"><div className="contact-inner"><div className="section-kicker"><span>{t.contactLabel}</span><span className="kicker-line" /></div><h2>{t.contactTitle}</h2><p>{t.contactText}</p><a className="button button-light" href="mailto:gabriel.drtroll@gmail.com">{t.email}<Arrow diagonal /></a><div className="contact-links"><a href="https://github.com/gabriel-arnon" target="_blank" rel="noreferrer">GitHub <Arrow diagonal /></a><a href="https://www.linkedin.com/in/gabriel-arnon" target="_blank" rel="noreferrer">LinkedIn <Arrow diagonal /></a><a href={publicAsset('curriculo.pdf')} target="_blank" rel="noreferrer">{t.resumeLink} · {t.resume}<Arrow diagonal /></a></div></div></section>
+        <section className="contact" id="contato">
+          <div className="section-wrap contact-inner">
+            <div className="section-kicker"><span>{t.contactLabel}</span><span className="kicker-line" /></div>
+            <Reveal className="contact-content">
+              <div>
+                <h2>{t.contactTitle}</h2>
+                <p>{t.contactText}</p>
+              </div>
+              <div className="contact-actions">
+                <WhatsAppButton href={whatsappHref} t={t} className="contact-whatsapp" />
+                <a className="button button-light-outline" href={emailHref} aria-label={t.sendEmail}>{t.email}<Arrow diagonal /></a>
+                <ExternalLink className="resume-link" href={publicAsset('curriculo.pdf')} ariaLabel={t.openResume}>{t.resume}<Arrow diagonal /></ExternalLink>
+              </div>
+            </Reveal>
+          </div>
+        </section>
       </main>
 
-      <footer className="site-footer section-wrap"><span>© 2026 Gabriel Arnon</span><span>{t.footer}</span><a href="#inicio">{t.backToTop}</a></footer>
-      <AnimatePresence>{menuOpen && <motion.div className="menu-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={closeMenu} />}</AnimatePresence>
+      <footer className="site-footer section-wrap">
+        <span>© {currentYear} Gabriel Arnon</span>
+        <span>{t.footer}</span>
+        <a href="#inicio">{t.backToTop}</a>
+      </footer>
     </div>
   )
 }
