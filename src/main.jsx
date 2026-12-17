@@ -614,15 +614,44 @@ function Reveal({ as = 'div', className = '', delay = 0, children }) {
       return undefined
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setVisible(true)
-        observer.disconnect()
+    let revealed = false
+    let observer = null
+
+    const cleanup = () => {
+      observer?.disconnect()
+      window.removeEventListener('scroll', checkPosition)
+      window.removeEventListener('resize', checkPosition)
+    }
+
+    const reveal = () => {
+      if (revealed) return
+      revealed = true
+      setVisible(true)
+      cleanup()
+    }
+
+    const checkPosition = () => {
+      const rect = element.getBoundingClientRect()
+      if (rect.top < window.innerHeight * 0.96) {
+        reveal()
       }
-    }, { threshold: 0.12 })
+    }
+
+    if (element.getBoundingClientRect().top < window.innerHeight * 0.96) {
+      reveal()
+      return undefined
+    }
+
+    observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.96) {
+        reveal()
+      }
+    }, { threshold: 0.01, rootMargin: '20px 0px 0px 0px' })
 
     observer.observe(element)
-    return () => observer.disconnect()
+    window.addEventListener('scroll', checkPosition, { passive: true })
+    window.addEventListener('resize', checkPosition, { passive: true })
+    return cleanup
   }, [])
 
   const Tag = as
@@ -681,7 +710,13 @@ function ProjectMedia({ project, t, featured = false }) {
     <div className={'case-media ' + project.theme} role="group" aria-label={project.name}>
       <div className="case-media-main">
         <span className="case-media-index">{String(shotIndex + 1).padStart(2, '0')} / {String(project.shots.length).padStart(2, '0')}</span>
-        <img src={activeShot.src} alt={t[activeShot.altKey]} fetchPriority={project.id === 'lookmatch' ? 'high' : undefined} />
+        <img
+          key={activeShot.src}
+          className="case-media-image"
+          src={activeShot.src}
+          alt={t[activeShot.altKey]}
+          fetchPriority={project.id === 'lookmatch' ? 'high' : undefined}
+        />
       </div>
       {hasGallery && (
         <div className="case-media-thumbs" aria-label={t[project.imagesKey || 'printopsImages']}>
@@ -784,8 +819,11 @@ function App() {
   const [theme, setTheme] = useState(getInitialTheme)
   const [menuOpen, setMenuOpen] = useState(false)
   const [imageFailed, setImageFailed] = useState(false)
+  const [activeSection, setActiveSection] = useState('inicio')
+  const [isScrolled, setIsScrolled] = useState(false)
   const menuToggleRef = useRef(null)
   const lastFocusedRef = useRef(null)
+  const progressBarRef = useRef(null)
   const t = content[language]
   const whatsappHref = getWhatsAppHref(language)
   const emailHref = getEmailHref(language)
@@ -867,6 +905,53 @@ function App() {
     }
   }, [menuOpen])
 
+  useEffect(() => {
+    let rafId = 0
+
+    const updateScrollState = () => {
+      rafId = 0
+      const scrollY = window.scrollY
+      setIsScrolled(scrollY > 24)
+
+      if (progressBarRef.current) {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight
+        const ratio = scrollable > 0 ? Math.min(1, Math.max(0, scrollY / scrollable)) : 0
+        progressBarRef.current.style.transform = `scaleX(${ratio})`
+      }
+
+      const probeY = scrollY + window.innerHeight * 0.34
+      let current = navTargets[0]
+      for (const id of navTargets) {
+        const section = document.getElementById(id)
+        if (section && section.getBoundingClientRect().top + scrollY <= probeY) {
+          current = id
+        }
+      }
+      if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+        current = navTargets[navTargets.length - 1]
+      }
+      setActiveSection(current)
+    }
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScrollState)
+    }
+
+    const onResize = () => {
+      if (window.innerWidth > 840) setMenuOpen(false)
+      onScroll()
+    }
+
+    updateScrollState()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onResize, { passive: true })
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [])
+
   const closeMenu = () => setMenuOpen(false)
 
   const handleLanguageChange = (nextLanguage) => {
@@ -884,13 +969,26 @@ function App() {
   return (
     <div className="app-shell" data-theme={theme}>
       <div className="noise" aria-hidden="true" />
-      <header className="site-header">
+      <header className={isScrolled ? 'site-header is-scrolled' : 'site-header'}>
         <div className="site-header-inner section-wrap">
           <a className="brand" href="#inicio" aria-label={t.brandLabel} onClick={closeMenu}>GA<span>.</span></a>
           <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} id="main-navigation" aria-label={t.mainNavigation}>
-            {t.nav.map((item, index) => (
-              <a href={'#' + navTargets[index]} key={item} onClick={closeMenu}>{item}</a>
-            ))}
+            {t.nav.map((item, index) => {
+              const targetId = navTargets[index]
+              const isActive = activeSection === targetId
+              return (
+                <a
+                  href={'#' + targetId}
+                  key={item}
+                  className={isActive ? 'is-active' : undefined}
+                  aria-current={isActive ? 'location' : undefined}
+                  style={{ '--nav-index': index }}
+                  onClick={closeMenu}
+                >
+                  {item}
+                </a>
+              )
+            })}
           </nav>
           <div className="header-actions">
             <button
@@ -922,24 +1020,34 @@ function App() {
             </button>
           </div>
         </div>
+        <div className="scroll-progress" aria-hidden="true">
+          <span className="scroll-progress-bar" ref={progressBarRef} />
+        </div>
       </header>
 
-      {menuOpen && <button className="menu-backdrop" type="button" aria-label={t.closeMenu} onClick={closeMenu} />}
+      <button
+        className={menuOpen ? 'menu-backdrop is-open' : 'menu-backdrop'}
+        type="button"
+        aria-label={t.closeMenu}
+        aria-hidden={!menuOpen}
+        tabIndex={menuOpen ? 0 : -1}
+        onClick={closeMenu}
+      />
 
       <main id="conteudo">
         <section className="hero section-wrap" id="inicio">
-          <Reveal className="hero-copy">
-            <p className="eyebrow"><span className="status-dot" />{t.heroEyebrow}</p>
-            <h1>{t.heroTitleLine}<span>{t.heroTitleAccent}</span></h1>
-            <p className="hero-description">{t.heroDescription}</p>
-            <div className="hero-actions">
+          <div className="hero-copy">
+            <p className="eyebrow hero-enter" style={{ '--enter-delay': '0s' }}><span className="status-dot" />{t.heroEyebrow}</p>
+            <h1 className="hero-enter" style={{ '--enter-delay': '0.02s' }}>{t.heroTitleLine}<span>{t.heroTitleAccent}</span></h1>
+            <p className="hero-description hero-enter" style={{ '--enter-delay': '0.04s' }}>{t.heroDescription}</p>
+            <div className="hero-actions hero-enter" style={{ '--enter-delay': '0.06s' }}>
               <WhatsAppButton href={whatsappHref} t={t} className="hero-whatsapp" />
               <a className="button button-outline" href="#projetos" onClick={() => trackEvent('portfolio_cases_click', { placement: 'hero' })}>{t.heroSecondaryCta}<Arrow diagonal /></a>
             </div>
-            <div className="hero-trigger"><span className="trigger-dot" />{t.heroTrigger}</div>
-          </Reveal>
+            <div className="hero-trigger hero-enter" style={{ '--enter-delay': '0.08s' }}><span className="trigger-dot" />{t.heroTrigger}</div>
+          </div>
 
-          <Reveal className="hero-visual" delay={0.12}>
+          <div className="hero-visual hero-enter" style={{ '--enter-delay': '0.03s' }}>
             <div className="hero-visual-top"><span>01 / 06</span><span>GA—{currentYear}</span></div>
             <div className="photo-frame">
               {!imageFailed && <img className="hero-photo" src={publicAsset('profile.jpeg')} alt="Gabriel Arnon" fetchPriority="high" onError={() => setImageFailed(true)} />}
@@ -955,9 +1063,12 @@ function App() {
               <ExternalLink className="quicklink" href={publicAsset('curriculo.pdf')} ariaLabel={t.openResume}><SocialIcon name="resume" /><span>CV</span><Arrow diagonal /></ExternalLink>
             </div>
             <div className="hero-availability"><span className="status-dot" />{t.availability}</div>
-          </Reveal>
+          </div>
 
-          <div className="hero-scroll"><span className="scroll-mark">↓</span><span>{t.scroll}</span></div>
+          <a className="hero-scroll hero-enter" style={{ '--enter-delay': '0.09s' }} href="#projetos">
+            <span className="scroll-mark" aria-hidden="true">↓</span>
+            <span>{t.scroll}</span>
+          </a>
         </section>
 
         <section className="proof-strip section-wrap" aria-label={t.proofLabel}>
